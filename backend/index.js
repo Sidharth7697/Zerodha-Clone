@@ -184,6 +184,12 @@ tempPositions.forEach((item) =>{
  res.send("Done!");
 });  */
 
+app.get("/", (req, res) =>{
+   res.send({activeStatus: true,
+      error: false
+   });
+});
+
 app.get("/allHoldings", async(req, res) =>{
  let allHoldings = await HoldingsModel.find({});
  res.json(allHoldings);
